@@ -27,7 +27,6 @@ gui:
       - "#db4b4b"
     defaultFgColor:
       - "#c0caf5"
-
 git:
   # Cycle renderers with `|` (forward) and `\` (reverse).
   # Delta styling lives in the [delta] section of git/gitconfig.
@@ -38,15 +37,13 @@ git:
     - type: rawGit
       name: default
   # Skip hooks for wip commits made in lazygit (matches the `wip` alias)
-  skipHookPrefix: "chore: wip"
-
+  skipHookPrefixes:
+    - "chore: wip"
 os:
   editPreset: nvim
-
 # Homebrew manages lazygit updates
 update:
   method: never
-
 customCommands:
   - key: <ctrl+v>
     context: files
@@ -57,16 +54,16 @@ customCommands:
         key: Type
         title: Commit type
         options:
-          - { value: feat, description: A new feature }
-          - { value: fix, description: A bug fix }
-          - { value: chore, description: Maintenance, tooling, deps }
-          - { value: refactor, description: Code change that is not a fix or feature }
-          - { value: docs, description: Documentation only }
-          - { value: test, description: Adding or fixing tests }
-          - { value: perf, description: Performance improvement }
-          - { value: style, description: Formatting, no code change }
-          - { value: ci, description: CI configuration }
-          - { value: build, description: Build system or dependencies }
+          - {value: feat, description: A new feature}
+          - {value: fix, description: A bug fix}
+          - {value: chore, description: Maintenance, tooling: '', deps: ''}
+          - {value: refactor, description: Code change that is not a fix or feature}
+          - {value: docs, description: Documentation only}
+          - {value: test, description: Adding or fixing tests}
+          - {value: perf, description: Performance improvement}
+          - {value: style, description: Formatting, no code change: ''}
+          - {value: ci, description: CI configuration}
+          - {value: build, description: Build system or dependencies}
       - type: input
         key: Scope
         title: Scope (optional)
